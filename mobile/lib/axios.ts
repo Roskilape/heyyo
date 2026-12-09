@@ -3,7 +3,7 @@ import * as Sentry from '@sentry/react-native';
 import { useAuth } from '@clerk/expo';
 import { useCallback } from 'react';
 
-const API_URL = 'https://whisper-ijeje.sevalla.app/api';
+const API_URL = 'https://heyyo-4iyhz.sevalla.app/api';
 
 // this is the same thing we did with useEffect setup but it's optimized version - it's better!!
 
@@ -22,6 +22,7 @@ api.interceptors.response.use(
           .fmt`API request failed: ${error.config?.method?.toUpperCase()} ${error.config?.url}`,
         { status: error.response.status, endpoint: error.config?.url, method: error.config?.method }
       );
+      console.log(error);
     } else if (error.request) {
       Sentry.logger.warn('API request failed - no response', {
         endpoint: error.config?.url,

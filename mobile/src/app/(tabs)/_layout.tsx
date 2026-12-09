@@ -1,8 +1,6 @@
 import { Redirect, Tabs } from 'expo-router'
 import { Ionicons } from "@expo/vector-icons"
 import { useAuth } from '@clerk/expo'
-import AuthSync from '@/components/AuthSync'
-
 
 const TabLayout = () => {
     const { isLoaded, isSignedIn } = useAuth()
@@ -24,7 +22,7 @@ const TabLayout = () => {
             tabBarInactiveTintColor: "#6B6B70",
             tabBarLabelStyle: { fontSize: 12, fontWeight: "600" }
         }}>
-            <AuthSync />
+
             <Tabs.Screen name='chat' options={{
                 title: "Chats",
                 tabBarIcon: ({ color, focused, size }) => (
