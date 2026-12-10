@@ -46,6 +46,7 @@ export const authCallback = async (
 				avatar: clerkUser.imageUrl,
 			});
 		}
+		res.status(200).json({ message: "User synced", user });
 	} catch (error) {
 		next(error);
 	}
