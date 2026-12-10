@@ -35,7 +35,6 @@ const ChatTab = () => {
     const handleChatPress = (chat: any) => { }
     return (
         <View className='bg-surface-dark flex-1 items-center justify-center'>
-            <AuthSync />
             <FlatList
                 data={chats}
                 renderItem={({ item }) => <ChatItem chat={item} onPress={() => handleChatPress(item)} />}

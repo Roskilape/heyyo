@@ -18,12 +18,13 @@ const AuthSync = () => {
             SyncUser(undefined, {
                 onSuccess: (data) => {
                     console.log(" ✅ User synced with  backend", data.name)
-                    Sentry.logger.info(Sentry.logger.fmt`Use  r synced with backend: ${data.name}`, {
+                    Sentry.logger.info(Sentry.logger.fmt`User synced with backend: ${data.name}`, {
                         userId: user.id,
                         userName: data.name,
                     })
                 },
                 onError: (error) => {
+                    hasSynced.current = false;
                     console.log(" ❌ User synced failed from the user", error)
                     Sentry.logger.error(Sentry.logger.fmt`Failed to sync user with backend`, {
                         userId: user.id,
