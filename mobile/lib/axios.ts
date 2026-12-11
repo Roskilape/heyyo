@@ -3,7 +3,7 @@ import * as Sentry from '@sentry/react-native';
 import { useAuth } from '@clerk/expo';
 import { useCallback } from 'react';
 
-const API_URL = 'https://heyyo-lj9e9.sevalla.app/health/api'; // Replace with your actual API URL
+const API_URL = 'https://heyyo-lj9e9.sevalla.app/api'; // Replace with your actual API URL
 
 // this is the same thing we did with useEffect setup but it's optimized version - it's better!!
 

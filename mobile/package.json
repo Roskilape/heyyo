@@ -17,6 +17,7 @@
     "@sentry/react-native": "^8.37.0",
     "@tanstack/react-query": "^5.108.4",
     "axios": "^1.21.1",
+    "date-fns": "^4.4.0",
     "expo": "58.0.0",
     "expo-auth-session": "~58.0.20",
     "expo-crypto": "~58.0.9",
