@@ -1,5 +1,4 @@
-import AuthSync from '@/components/AuthSync';
-import { ActivityIndicator, FlatList, Pressable, ScrollView, Text, View } from 'react-native';
+import { ActivityIndicator, FlatList, Pressable, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useChats } from 'hooks/useChats';
 import ChatItem from '@/components/ChatItem';
