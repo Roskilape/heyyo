@@ -1,18 +1,54 @@
-import { View, Text } from 'react-native'
-import React from 'react'
+import { View, Text, Pressable, Image } from 'react-native'
 import { Chat } from 'types'
-
+import { formatDistanceToNow } from "date-fns"
 
 interface ChatProps {
     chat: Chat;
-    onPress: (item: Chat) => void;
+    onPress: () => void;
 }
 
 const ChatItem = ({ chat, onPress }: ChatProps) => {
+    const participant = chat.participant
+
+    //todo: update these later
+    const isOnline = true
+    const isTyping = false
+    const hasUnread = false;
     return (
-        <View>
-            <Text>ChatItem</Text>
-        </View>
+        <Pressable className='flex-row items-center py-3 active:opacity-70' onPress={onPress}>
+            {/* avatar & online indicator */}
+            <Image
+                source={{ uri: participant.avatar }}
+                style={{ width: 56, height: 56, borderRadius: 999 }}
+
+            />
+            {isOnline && (<View className="absolute bottom-0 right-0 size-4 bg-green-500 rounded-full border-[3px] border-surface"></View>)}
+            {/* chat info */}
+            <View className='flex-1 ml-4'>
+                <View className='flex-row items-center justify-between'>
+                    <Text className={`text-base font-medium ${hasUnread ? "text-primary" : "text-foreground"}`}>{participant.name}</Text>
+                    <View className='flex-row items-center gap-2'>
+                        {hasUnread && <View className='w-2.5 h-2.5 bg-primary rounded-full' />}
+                        <Text className='text-xs text-subtle-foreground'>
+                            {chat.lastMessageAt
+                                ? formatDistanceToNow(new Date(chat.lastMessageAt), { addSuffix: false })
+                                : ""
+                            }</Text>
+                    </View>
+                </View>
+                <View className='flex-row items-center justify-between mt-1'>
+
+                    {isTyping ? (
+                        <Text className='text-sm text-primary italic'>typing...</Text>
+                    ) : (
+                        <Text className={`text-sm flex-1 mr-3 ${hasUnread ? "text-foreground font-medium" : "text-subtle-foreground"}`} numberOfLines={1}>
+
+                            {chat.lastMessage?.text || "No messages yet"}
+                        </Text>
+                    )}
+                </View>
+            </View>
+        </Pressable>
     )
 }
 

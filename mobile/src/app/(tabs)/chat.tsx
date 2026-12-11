@@ -1,9 +1,10 @@
-import AuthSync from '@/components/AuthSync';
-import { ActivityIndicator, FlatList, Pressable, ScrollView, Text, View } from 'react-native';
+import { ActivityIndicator, FlatList, Pressable, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useChats } from 'hooks/useChats';
 import ChatItem from '@/components/ChatItem';
 import Header from '@/components/Header';
+import EmptyUi from '@/components/EmptyUi';
+import { Chat } from 'types';
 
 
 const ChatTab = () => {
@@ -32,7 +33,17 @@ const ChatTab = () => {
         );
     }
 
-    const handleChatPress = (chat: any) => { }
+    const handleChatPress = (chat: Chat) => {
+        router.push({
+            pathname: '/chat/[id]',
+            params: {
+                id: chat._id,
+                participantId: chat.participant._id,
+                name: chat.participant.name,
+                avatar: chat.participant.avatar
+            }
+        })
+    }
     return (
         <View className='bg-surface-dark flex-1 items-center justify-center'>
             <FlatList
@@ -44,6 +55,15 @@ const ChatTab = () => {
                     paddingHorizontal: 20, paddingTop: 16, paddingBottom: 24
                 }}
                 ListHeaderComponent={<Header />}
+                ListEmptyComponent={<EmptyUi
+                    title="No chats yet"
+                    subtitle="Start a conversation!"
+                    iconName="chatbubbles-outline"
+                    iconColor="#6B6B70"
+                    iconSize={64}
+                    buttonLabel="New Chat"
+                    onPressButton={() => router.push("/new-chat")}
+                />}
             />
 
         </View>
