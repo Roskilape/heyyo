@@ -2,6 +2,9 @@ import { Image } from "expo-image"
 import { ActivityIndicator, Button, useWindowDimensions, StyleSheet, Text, View, Pressable } from 'react-native'
 import { Ionicons } from '@expo/vector-icons'
 import useAuthSocial from '../../../hooks/useSocialAuth'
+import { LinearGradient } from 'expo-linear-gradient'
+import AnimatedOrb from "@/components/AnimatedOrb"
+import { BlurView } from "expo-blur"
 
 export default function HomeScreen() {
 
@@ -13,7 +16,52 @@ export default function HomeScreen() {
 
   return (
     <View className='flex-1 bg-surface-dark '>
-      {/* todo: animated orbs */}
+      <View className="absolute inset-0 overflow-hidden">
+        <LinearGradient
+          colors={['#0D0D0F', '#1A1A2E', "#16213E", "#0D0D0F"]}
+          style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+        />
+        <AnimatedOrb
+          color={['#A78BFA', '#800080']}
+          initialX={20}
+          initialY={50}
+          size={150}
+          duration={4000}
+          movementX={width * 0.35}
+          movementY={height * 0.2}
+        />
+        <AnimatedOrb
+          color={['#A78BFA', '#800080']}
+          initialX={30}
+          initialY={70}
+          size={120}
+          duration={4000}
+          movementX={width * 0.45}
+          movementY={height * 0.3}
+        />
+        <AnimatedOrb
+          color={['#A78BFA', '#800080']}
+          initialX={80}
+          initialY={10}
+          size={80}
+          duration={4000}
+          movementX={width * 0.35}
+          movementY={height * 0.4}
+        />
+
+        <AnimatedOrb
+          color={['#A78BFA', '#800080']}
+          initialX={80}
+          initialY={10}
+          size={200}
+          duration={4000}
+          movementX={width * 0.35}
+          movementY={height * 0.4}
+        />
+        <BlurView intensity={70} tint="dark" style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }} />
+      </View>
       <View className='absolute inset-0 overflow-hidden'></View>
       <View className='flex-1'>
         {/* Top Section - Branding */}
