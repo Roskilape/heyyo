@@ -23,9 +23,12 @@ export async function getChats(
 			const otherParticipant = chat.participants.find(
 				(p) => p._id.toString() !== userId,
 			);
+			if (!otherParticipant) {
+				throw new Error(`Chat ${chat._id} has no other participant`);
+			}
 			return {
 				_id: chat._id,
-				participants: otherParticipant ? otherParticipant : [],
+				participant: otherParticipant,
 				lastMessage: chat.lastMessage,
 				lastMessageAt: chat.lastMessageAt,
 				createdAt: chat.createdAt,
@@ -74,9 +77,12 @@ export async function getOrCreateChat(
 		const otherParticipant = chat.participants.find(
 			(p) => p._id.toString() !== userId,
 		);
+		if (!otherParticipant) {
+			throw new Error(`Chat ${chat._id} has no other participant`);
+		}
 		res.json({
 			_id: chat._id,
-			participants: otherParticipant ? otherParticipant : [],
+			participant: otherParticipant,
 			lastMessage: chat.lastMessage,
 			lastMessageAt: chat.lastMessageAt,
 			createdAt: chat.createdAt,
